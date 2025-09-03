@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Predictor</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css"> <!-- Assuming you have a custom stylesheet -->
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            color: #333; /* Dark text color */
+            background: none; /* Remove default background */
+        }
+
+        .background-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("https://media.istockphoto.com/id/888893456/fr/vectoriel/body-masse-index.jpg?s=612x612&w=0&k=20&c=47p-nK9dQIxMvFlJq_r0jovTENg5IdcRPlctQPlQqbk=");
+            background-size: contain; /* Ensure the entire image is shown */
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: blur(2px); /* Blur effect */
+            z-index: -1;
+        }
+
+        .container {
+            z-index: 1;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: #ffffff; /* White background for the card */
+            padding: 20px;
+            border-radius: 10px;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Hover effect with stronger shadow */
+        }
+
+        .form-group label {
+            color: #555; /* Label text color */
+            font-weight: bold;
+        }
+
+        .form-control {
+            border-color: #ccc; /* Input border color */
+        }
+
+        .btn-primary {
+            background-color: #007bff; /* Primary button color */
+            border-color: #007bff;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3; /* Darker shade on hover */
+            border-color: #0056b3;
+        }
+
+        .text-center {
+            color: #007bff; /* Title color */
+            font-size: 2.5rem; /* Larger title font size */
+            font-weight: bold;
+        }
+
+        /* Example animation for the form */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animated {
+            animation-duration: 0.5s;
+            animation-fill-mode: both;
+            animation-name: fadeInUp;
+        }
+
+        /* Custom colors for form and background */
+        .custom-bg {
+            background-color: rgba(255, 107, 107, 0.8); /* Light red background with transparency */
+        }
+
+        .custom-form {
+            background-color: gold; /* White background for form */
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="background-image"></div>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="card mt-5">
+                    <div class="card-body custom-form animated">
+                        <h1 class="text-center mb-4">BMI Predictor</h1>
+                        <form action="/predict" method="POST">
+                            <div class="form-group">
+                                <label for="gender">Gender</label>
+                                <select class="form-control" id="gender" name="gender">
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="height">Height (cm)</label>
+                                <input type="number" class="form-control" id="height" name="height" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="weight">Weight (kg)</label>
+                                <input type="number" class="form-control" id="weight" name="weight" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Predict BMI Category</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
